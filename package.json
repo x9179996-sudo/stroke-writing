@@ -8,7 +8,7 @@
     "verify": "node tools/verify_and_screenshot.js"
   },
   "dependencies": {
-    "pdf-lib": "^1.17.1",
-    "playwright": "^1.65.1"
+    "pdf-lib": "1.17.1",
+    "playwright": "1.65.1"
   }
 }

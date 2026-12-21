@@ -776,6 +776,148 @@
       font-weight: 700;
     }
 
+    /* ===================================================
+       視圖 6：本週卡點報告 (Report View)
+       =================================================== */
+    #viewReport {
+      font-size: 22px;
+    }
+    .report-card {
+      background: #FFFFFF;
+      border: 3px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      max-width: 920px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-md);
+    }
+    .report-header {
+      border-bottom: 2px solid #ECEFF1;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    .report-header h2 {
+      font-size: 34px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .report-week {
+      font-size: 22px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .report-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .report-kid-row {
+      background: #FAF7F0;
+      border: 2px solid #EADBCE;
+      border-radius: 20px;
+      padding: 20px 24px;
+    }
+    .report-kid-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #ECE6D8;
+    }
+    .report-kid-name {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .report-kid-time {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--mint);
+      background: #E0F2F1;
+      padding: 4px 16px;
+      border-radius: 999px;
+    }
+    .report-stuck-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .report-stuck-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 22px;
+      padding: 10px 14px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid #EADBCE;
+    }
+    .report-stuck-stroke {
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .report-stuck-thumb {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      background: #FFFDF8;
+      border: 1px solid #EADBCE;
+      border-radius: 10px;
+    }
+    .report-class {
+      background: #FFF8E6;
+      border: 2px solid #F2D7A0;
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+    .report-class-title {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+    .report-stuck-counts .cnt-kids {
+      color: var(--primary);
+      margin-right: 16px;
+    }
+    .report-stuck-counts {
+      font-size: 22px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .report-stuck-counts .cnt-wrong {
+      color: var(--bad);
+      margin-right: 16px;
+    }
+    .report-stuck-counts .cnt-hint {
+      color: var(--accent);
+    }
+    .report-empty {
+      font-size: 22px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .report-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
     /* 噴發彩帶裝飾 */
     .confetti {
       position: fixed;
@@ -811,7 +953,7 @@
 
       <div class="user-pill" onclick="App.showView('parent')" title="切換小朋友 / 家長專區">
         <span>👤</span>
-        <span id="navKidName">小寶</span>
+        <span id="navKidName">1號</span>
       </div>
 
       <button class="btn btn-sm btn-ghost" onclick="App.showView('teacher')" title="老師大螢幕教學示範">
@@ -1002,7 +1144,7 @@
           <h3>👤 學習者檔案切換</h3>
           <div style="display:flex; gap:12px; margin-top:10px; align-items:center;" id="profileList"></div>
           <div style="margin-top:12px; display:flex; gap:10px;">
-            <input type="text" id="newKidName" placeholder="輸入小朋友名字" style="font-size:20px; padding:8px 14px; border-radius:12px; border:2px solid var(--border);">
+            <input type="text" id="newKidName" placeholder="輸入座號，例如 3號" style="font-size:20px; padding:8px 14px; border-radius:12px; border:2px solid var(--border);">
             <button class="btn btn-sm btn-mint" onclick="App.addKidProfile()">新增小朋友</button>
           </div>
         </div>
@@ -1023,6 +1165,9 @@
               <div class="p-stat-lbl">書寫正確率</div>
             </div>
           </div>
+          <div style="margin-top:18px;">
+            <button class="btn btn-blue" onclick="App.showView('report')">📋 卡點報告</button>
+          </div>
         </div>
 
         <div class="parent-section">
@@ -1039,6 +1184,29 @@
 
         <div style="text-align:center; margin-top:16px;">
           <button class="btn btn-primary" onclick="App.showView('home')">返回冒險島</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 視圖 6：本週卡點報告 -->
+    <section id="viewReport" hidden>
+      <div class="report-card">
+        <div class="report-header">
+          <h2>本週卡點報告（給老師與家長）</h2>
+          <p class="report-week" id="reportWeekRange">本週期間：</p>
+        </div>
+
+        <div class="report-class" id="reportClassTop">
+          <!-- 由 JavaScript 動態產生全班最常卡的三題 -->
+        </div>
+
+        <div class="report-list" id="reportList">
+          <!-- 由 JavaScript 動態產生每位小朋友的卡點報告 -->
+        </div>
+
+        <div class="report-actions">
+          <button class="btn btn-ghost" style="color:var(--bad);" onclick="App.clearStuck()">清除紀錄</button>
+          <button class="btn btn-primary" onclick="App.showView('parent')">返回家長專區</button>
         </div>
       </div>
     </section>
@@ -1132,12 +1300,13 @@
       // 學生進度存取 (localStorage)
       const STORAGE_KEY = 'stroke-writing-v1';
       let state = {
-        currentKid: '小寶',
-        kids: ['小寶', '小美'],
+        currentKid: '1號',
+        kids: ['1號', '2號'],
         progress: {
-          '小寶': {},
-          '小美': {}
-        }
+          '1號': {},
+          '2號': {}
+        },
+        stuck: {}
       };
 
       function loadState() {
@@ -1145,8 +1314,11 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) state = JSON.parse(raw);
         } catch (e) {}
-        if (!state.kids.includes(state.currentKid)) state.currentKid = state.kids[0] || '小寶';
+        if (!Array.isArray(state.kids) || state.kids.length === 0) state.kids = ['1號', '2號'];
+        if (!state.kids.includes(state.currentKid)) state.currentKid = state.kids[0] || '1號';
+        if (!state.progress || typeof state.progress !== 'object') state.progress = {};
         if (!state.progress[state.currentKid]) state.progress[state.currentKid] = {};
+        if (!state.stuck || typeof state.stuck !== 'object') state.stuck = {};
       }
 
       function saveState() {
@@ -1158,6 +1330,105 @@
       function getKidProgress() {
         if (!state.progress[state.currentKid]) state.progress[state.currentKid] = {};
         return state.progress[state.currentKid];
+      }
+
+      // 卡點與本週練習時間紀錄
+      function formatDateYMD(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getWeekMonday(date) {
+        const d = date ? new Date(date.getTime()) : new Date();
+        const day = d.getDay();
+        const diff = day === 0 ? -6 : 1 - day;
+        d.setDate(d.getDate() + diff);
+        d.setHours(0, 0, 0, 0);
+        return d;
+      }
+
+      function getWeekKey(date) {
+        return formatDateYMD(getWeekMonday(date));
+      }
+
+      function getWeekRangeText(date) {
+        const mon = getWeekMonday(date);
+        const sun = new Date(mon.getTime());
+        sun.setDate(mon.getDate() + 6);
+        return `${formatDateYMD(mon)} ～ ${formatDateYMD(sun)}`;
+      }
+
+      function getKidStuck(kidName) {
+        const name = kidName || state.currentKid;
+        if (!state.stuck || typeof state.stuck !== 'object') state.stuck = {};
+        if (!state.stuck[name] || typeof state.stuck[name] !== 'object') {
+          state.stuck[name] = { weekWrong: {}, weekHint: {}, weekSeconds: {} };
+        }
+        const rec = state.stuck[name];
+        // 答錯／提示按週記：{ 週一日期: { 筆畫id: 次數 } }。舊版不分週的 wrong／hint 保留不動，報告不再讀取。
+        if (!rec.weekWrong || typeof rec.weekWrong !== 'object') rec.weekWrong = {};
+        if (!rec.weekHint || typeof rec.weekHint !== 'object') rec.weekHint = {};
+        if (!rec.weekSeconds || typeof rec.weekSeconds !== 'object') rec.weekSeconds = {};
+        return rec;
+      }
+
+      function bumpWeekCount(bucket, strokeId) {
+        const wk = getWeekKey();
+        if (!bucket[wk] || typeof bucket[wk] !== 'object') bucket[wk] = {};
+        const key = String(strokeId);
+        bucket[wk][key] = (bucket[wk][key] || 0) + 1;
+      }
+
+      function recordWrong(strokeId) {
+        if (strokeId == null) return;
+        bumpWeekCount(getKidStuck().weekWrong, strokeId);
+        saveState();
+      }
+
+      function recordHint(strokeId) {
+        if (strokeId == null) return;
+        bumpWeekCount(getKidStuck().weekHint, strokeId);
+        saveState();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let lastActiveAt = 0;
+      let practiceTimerId = null;
+
+      function markUserActive() {
+        lastActiveAt = Date.now();
+      }
+
+      function tickPracticeTimer() {
+        const practiceEl = document.getElementById('viewPractice');
+        const quizEl = document.getElementById('viewQuiz');
+        const isActiveView = (practiceEl && !practiceEl.hidden) || (quizEl && !quizEl.hidden);
+        if (!isActiveView || document.hidden) return;
+        if (!lastActiveAt || (Date.now() - lastActiveAt) > 60000) return;
+
+        const rec = getKidStuck();
+        const wk = getWeekKey();
+        rec.weekSeconds[wk] = (rec.weekSeconds[wk] || 0) + 15;
+        saveState();
+      }
+
+      function initActivityTracker() {
+        ['pointerdown', 'touchstart', 'click'].forEach(evt => {
+          document.addEventListener(evt, markUserActive, { passive: true, capture: true });
+        });
+        if (!practiceTimerId) {
+          practiceTimerId = setInterval(tickPracticeTimer, 15000);
+        }
       }
 
       // 當前練習狀態
@@ -1284,6 +1555,7 @@
           // 判定未過！明確提示並自動重播示範
           SFX.wrong();
           stageErrors++;
+          if (currentStroke) recordWrong(currentStroke.id);
           coach.textContent = res.msg;
           coach.style.color = '#C62828';
 
@@ -1330,7 +1602,7 @@
           bgEndDot.style.opacity = '1';
           subDotsBox.style.display = 'none';
           coach.textContent = `看仔細囉！這是「${currentStroke.name}」的寫法。`;
-          playDemoAnimation();
+          playDemoAnimation(false); // 關卡開場的固定示範，不算提示
           speak(currentStroke.speechText);
         } else if (stg === 1) {
           // 1: 描三次
@@ -1352,7 +1624,9 @@
       }
 
       // 播放筆畫示範動畫
-      function playDemoAnimation() {
+      // countAsHint：手動按鈕與答錯後自動重播算提示；關卡開場示範傳 false
+      function playDemoAnimation(countAsHint = true) {
+        if (countAsHint !== false && currentStroke) recordHint(currentStroke.id);
         const anim = document.getElementById('bgAnim');
         if (!anim) return;
         anim.setAttribute('d', currentStroke.centerD);
@@ -1540,7 +1814,7 @@
       // 視圖切換
       // ===================================================
       function showView(viewId) {
-        ['home', 'practice', 'quiz', 'teacher', 'parent'].forEach(v => {
+        ['home', 'practice', 'quiz', 'teacher', 'parent', 'report'].forEach(v => {
           const el = document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1));
           if (el) el.hidden = (v !== viewId);
         });
@@ -1548,6 +1822,7 @@
         if (viewId === 'home') renderHomeMap();
         else if (viewId === 'parent') renderParentZone();
         else if (viewId === 'teacher') initTeacherMode();
+        else if (viewId === 'report') renderReport();
         updateNavStats();
       }
 
@@ -1619,7 +1894,10 @@
       }
 
       function speakQuizTarget() {
-        if (quizCurrentTarget) speak(`請找出「${quizCurrentTarget.name}」`);
+        if (quizCurrentTarget) {
+          recordHint(quizCurrentTarget.id);
+          speak(`請找出「${quizCurrentTarget.name}」`);
+        }
       }
 
       function answerQuiz(selectedId, btn) {
@@ -1633,6 +1911,7 @@
         } else {
           btn.classList.add('wrong');
           SFX.wrong();
+          if (quizCurrentTarget) recordWrong(quizCurrentTarget.id);
           speak(`答錯囉，先看一次示範動畫再試一次！這是「${quizCurrentTarget.name}」`);
         }
       }
@@ -1736,6 +2015,8 @@
         if (!state.kids.includes(name)) {
           state.kids.push(name);
           state.progress[name] = {};
+          if (!state.stuck || typeof state.stuck !== 'object') state.stuck = {};
+          if (!state.stuck[name]) state.stuck[name] = { weekWrong: {}, weekHint: {}, weekSeconds: {} };
         }
         state.currentKid = name;
         input.value = '';
@@ -1763,6 +2044,7 @@
             const data = JSON.parse(ev.target.result);
             if (data.kids && data.progress) {
               state = data;
+              if (!state.stuck || typeof state.stuck !== 'object') state.stuck = {};
               saveState();
               alert('✅ 進度備份還原成功！');
               renderParentZone();
@@ -1784,10 +2066,131 @@
         alert('已重設學習進度！');
       }
 
+      // ===================================================
+      // 本週卡點報告
+      // ===================================================
+      function renderReport() {
+        loadState();
+        const weekEl = document.getElementById('reportWeekRange');
+        const listEl = document.getElementById('reportList');
+        if (!listEl) return;
+
+        const wk = getWeekKey();
+        if (weekEl) {
+          weekEl.textContent = `本週期間：${getWeekRangeText()}`;
+        }
+
+        const stuckMap = (state.stuck && typeof state.stuck === 'object') ? state.stuck : {};
+
+        // 取某週的 { 筆畫id: 次數 }
+        function weekCounts(bucket) {
+          const b = (bucket && typeof bucket === 'object') ? bucket[wk] : null;
+          return (b && typeof b === 'object') ? b : {};
+        }
+
+        // 把多位小朋友本週的 { 筆畫id: 次數 } 加總成排序後的卡點清單
+        function buildStuckItems(recs) {
+          const sum = {};
+          recs.forEach(rec => {
+            const wrongObj = weekCounts(rec.weekWrong);
+            const hintObj = weekCounts(rec.weekHint);
+            Object.keys(wrongObj).forEach(id => {
+              sum[id] = sum[id] || { wrong: 0, hint: 0, kids: 0 };
+              sum[id].wrong += Number(wrongObj[id] || 0);
+            });
+            Object.keys(hintObj).forEach(id => {
+              sum[id] = sum[id] || { wrong: 0, hint: 0, kids: 0 };
+              sum[id].hint += Number(hintObj[id] || 0);
+            });
+            new Set([...Object.keys(wrongObj), ...Object.keys(hintObj)]).forEach(id => {
+              if (Number(wrongObj[id] || 0) + Number(hintObj[id] || 0) > 0) sum[id].kids += 1;
+            });
+          });
+          const items = [];
+          Object.keys(sum).forEach(id => {
+            const { wrong, hint, kids } = sum[id];
+            const total = wrong + hint;
+            if (total > 0) {
+              const stroke = STROKES.find(s => String(s.id) === String(id));
+              items.push({
+                id: String(id),
+                name: stroke ? stroke.name : `筆畫 #${id}`,
+                outlineD: stroke ? stroke.outlineD : '',
+                wrong, hint, kids, total
+              });
+            }
+          });
+          items.sort((a, b) => (b.total - a.total) || (b.wrong - a.wrong) || (Number(a.id) - Number(b.id)));
+          return items;
+        }
+
+        function stuckListHtml(top3, showKids) {
+          return `<ul class="report-stuck-list">${top3.map((item, idx) => `
+                <li class="report-stuck-item">
+                  <span class="report-stuck-stroke">
+                    <span class="report-stuck-rank">${idx + 1}.</span>
+                    ${item.outlineD ? `<svg class="report-stuck-thumb" viewBox="0 0 100 100" aria-hidden="true"><path d="${item.outlineD}" fill="#1E3A5F"/></svg>` : ''}
+                    ${escapeHtml(item.name)}
+                  </span>
+                  <span class="report-stuck-counts">
+                    ${showKids ? `<span class="cnt-kids">${item.kids} 人卡住</span>` : ''}
+                    <span class="cnt-wrong">答錯 ${item.wrong} 次</span>
+                    <span class="cnt-hint">提示 ${item.hint} 次</span>
+                  </span>
+                </li>
+              `).join('')}</ul>`;
+        }
+
+        // 全班最常卡的三題
+        const classEl = document.getElementById('reportClassTop');
+        if (classEl) {
+          const classTop3 = buildStuckItems(state.kids.map(k => stuckMap[k] || {})).slice(0, 3);
+          classEl.innerHTML = `
+            <h3 class="report-class-title">🏫 全班最常卡的三題</h3>
+            ${classTop3.length === 0
+              ? '<div class="report-empty">全班還沒有卡點紀錄</div>'
+              : stuckListHtml(classTop3, true)}
+          `;
+        }
+
+        listEl.innerHTML = state.kids.map(kidName => {
+          const rec = stuckMap[kidName] || {};
+          const weekSecObj = (rec.weekSeconds && typeof rec.weekSeconds === 'object') ? rec.weekSeconds : {};
+
+          const sec = Number(weekSecObj[wk] || 0);
+          const mins = Math.round(sec / 60);
+
+          const top3 = buildStuckItems([rec]).slice(0, 3);
+
+          const bodyHtml = top3.length === 0
+            ? '<div class="report-empty">本週還沒有卡點紀錄</div>'
+            : stuckListHtml(top3, false);
+
+          return `
+            <div class="report-kid-row">
+              <div class="report-kid-head">
+                <span class="report-kid-name">👤 ${escapeHtml(kidName)}</span>
+                <span class="report-kid-time">⏱️ 本週練習：${mins} 分鐘</span>
+              </div>
+              ${bodyHtml}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function clearStuck() {
+        if (!confirm('確定要清除所有小朋友的卡點與練習時間紀錄嗎？（不會影響星星進度）')) return;
+        loadState();
+        state.stuck = {};
+        saveState();
+        renderReport();
+      }
+
       // 初始化開工
       function init() {
         loadState();
         initCanvas();
+        initActivityTracker();
         showView('home');
       }
 
@@ -1814,7 +2217,9 @@
         addKidProfile,
         exportData,
         importData,
-        resetProgress
+        resetProgress,
+        clearStuck,
+        renderReport
       };
     })();
   </script>
